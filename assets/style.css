@@ -1,0 +1,135 @@
+/* 
+   Modern To-Do List Application - Custom CSS 
+   Includes both Light and Dark mode variables.
+*/
+
+:root {
+    --bg-color: #f8f9fa;
+    --text-color: #212529;
+    --card-bg: #ffffff;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --success-color: #4bb543;
+    --danger-color: #ff4b4b;
+    --warning-color: #ffa421;
+    --border-color: #e9ecef;
+    --radius: 12px;
+}
+
+/* Dark mode overrides - Streamlit handles base theme, but we can use these for custom components */
+[data-theme="dark"] {
+    --bg-color: #0e1117;
+    --text-color: #fafafa;
+    --card-bg: #1e1e1e;
+    --card-shadow: 0 4px 6px rgba(255, 255, 255, 0.05);
+    --border-color: #333333;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Custom Card Style for Tasks */
+.task-card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.task-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.task-desc {
+    color: #6c757d;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+/* Badges */
+.badge {
+    padding: 0.35rem 0.65rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.badge-priority-high { background-color: rgba(255, 75, 75, 0.1); color: var(--danger-color); border: 1px solid var(--danger-color); }
+.badge-priority-medium { background-color: rgba(255, 164, 33, 0.1); color: var(--warning-color); border: 1px solid var(--warning-color); }
+.badge-priority-low { background-color: rgba(75, 181, 67, 0.1); color: var(--success-color); border: 1px solid var(--success-color); }
+
+.badge-category { background-color: rgba(67, 97, 238, 0.1); color: var(--primary-color); border: 1px solid var(--primary-color); }
+.badge-status-completed { background-color: var(--success-color); color: white; }
+.badge-status-pending { background-color: #6c757d; color: white; }
+
+/* Dashboard Metric Cards */
+.metric-card {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 1rem;
+}
+
+.metric-card.success { background: linear-gradient(135deg, #4bb543, #2d8f27); }
+.metric-card.warning { background: linear-gradient(135deg, #ffa421, #e08e0b); }
+.metric-card.info { background: linear-gradient(135deg, #0dcaf0, #0bacce); }
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.metric-label {
+    font-size: 1rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animated-element {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Streamlit Override specific adjustments */
+.stButton > button {
+    border-radius: var(--radius) !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+}
+
+.stButton > button:hover {
+    transform: scale(1.02);
+}
+
+.stProgress > div > div > div > div {
+    background-color: var(--primary-color) !important;
+}
